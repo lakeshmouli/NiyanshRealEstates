@@ -1,0 +1,166 @@
+import React, { useState } from 'react';
+
+export default function AdminPropertyUpload() {
+  const [formData, setFormData] = useState({
+    title: '',
+    category: 'Open Plot',
+    locality: 'Diwancheruvu',
+    price: '',
+    areaSize: '',
+    facing: 'East',
+    clearTitle: true,
+    rudaApproved: false,
+    description: '',
+  });
+  const [images, setImages] = useState([]);
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData({
+      ...formData,
+      [name]: type === 'checkbox' ? checked : value,
+    });
+  };
+
+  const handleImageUpload = (e) => {
+    setImages([...e.target.files]);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const payload = new FormData();
+    Object.keys(formData).forEach((key) => payload.append(key, formData[key]));
+    images.forEach((img) => payload.append('propertyImages', img));
+
+    // Replace '/api/properties/upload' with your actual backend endpoint
+    try {
+      const response = await fetch('/api/properties/upload', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`, // Admin auth check
+        },
+        body: payload,
+      });
+      if (response.ok) alert('Property published successfully!');
+    } catch (error) {
+      console.error('Upload failed:', error);
+    }
+  };
+
+  return (
+    <div className="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg">
+      <h2 className="text-2xl font-bold mb-6">Niyansh Real Estates — Add New Property</h2>
+      
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block font-medium">Property Title</label>
+          <input
+            type="text"
+            name="title"
+            required
+            placeholder="e.g., East-Facing Open Plot near Diwancheruvu Junction"
+            onChange={handleChange}
+            className="w-full border p-2 rounded"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block font-medium">Property Type</label>
+            <select name="category" onChange={handleChange} className="w-full border p-2 rounded">
+              <option value="Open Plot">Open Plot</option>
+              <option value="Gated Community Villa">Gated Community Villa</option>
+              <option value="Apartment">Budget-Friendly Apartment</option>
+              <option value="Industrial">Industrial Property</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block font-medium">Locality</label>
+            <select name="locality" onChange={handleChange} className="w-full border p-2 rounded">
+              <option value="Diwancheruvu">Diwancheruvu</option>
+              <option value="Rajahmundry City">Rajahmundry City</option>
+              <option value="Morampudi">Morampudi</option>
+              <option value="Bommuru">Bommuru</option>
+              <option value="Rajanagaram">Rajanagaram</option>
+              <option value="Kovvur">Kovvur</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label className="block font-medium">Price (₹)</label>
+            <input
+              type="text"
+              name="price"
+              required
+              placeholder="e.g., 45 Lakhs"
+              onChange={handleChange}
+              className="w-full border p-2 rounded"
+            />
+          </div>
+
+          <div>
+            <label className="block font-medium">Area (Sq. Yds / Sq. Ft)</label>
+            <input
+              type="text"
+              name="areaSize"
+              required
+              placeholder="e.g., 200 Sq. Yds"
+              onChange={handleChange}
+              className="w-full border p-2 rounded"
+            />
+          </div>
+
+          <div>
+            <label className="block font-medium">Facing</label>
+            <select name="facing" onChange={handleChange} className="w-full border p-2 rounded">
+              <option value="East">East</option>
+              <option value="West">West</option>
+              <option value="North">North</option>
+              <option value="South">South</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="flex gap-6 py-2">
+          <label className="flex items-center gap-2">
+            <input type="checkbox" name="clearTitle" checked={formData.clearTitle} onChange={handleChange} />
+            100% Clear Title Verified
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" name="rudaApproved" checked={formData.rudaApproved} onChange={handleChange} />
+            RUDA / LP Approved
+          </label>
+        </div>
+
+        <div>
+          <label className="block font-medium">Description & Highlights</label>
+          <textarea
+            name="description"
+            rows="3"
+            placeholder="Mention road width, proximity to NH-16, gated amenities, etc."
+            onChange={handleChange}
+            className="w-full border p-2 rounded"
+          />
+        </div>
+
+        <div>
+          <label className="block font-medium">Upload Photos & Layout Plan</label>
+          <input
+            type="file"
+            multiple
+            accept="image/*,.pdf"
+            onChange={handleImageUpload}
+            className="w-full border p-2 rounded"
+          />
+        </div>
+
+        <button type="submit" className="w-full bg-blue-600 text-white font-semibold py-2.5 rounded hover:bg-blue-700">
+          Publish Property Listing
+        </button>
+      </form>
+    </div>
+  );
+}
