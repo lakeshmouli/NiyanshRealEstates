@@ -1,77 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Niyansh Real Estates | Rajahmundry & Surroundings</title>
+  <title>Niyansh Real Estates | Premium Plots & Properties in Rajahmundry</title>
+  <meta name="description" content="Discover verified residential plots, luxury villas, and commercial real estate across Rajahmundry, Diwancheruvu, and Rajanagaram with 100% legal verification." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans">
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-500 selection:text-black">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
-      <div>
-        <h1 class="text-xl md:text-2xl font-bold tracking-wide text-amber-400">NIYANSH REAL ESTATES</h1>
-        <p class="text-xs text-slate-300">Rajahmundry • Diwancheruvu • Morampudi • Bommuru • Rajanagaram • Kovvur</p>
+  <!-- Header / Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-amber-500 flex items-center justify-center font-bold text-black text-xl shadow-lg shadow-amber-500/20">
+          N
+        </div>
+        <div>
+          <span class="text-xl font-bold tracking-tight text-white block">NIYANSH</span>
+          <span class="text-[10px] tracking-widest text-amber-400 uppercase font-semibold">Real Estates • Rajahmundry</span>
+        </div>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="tel:07013795769" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3 py-2 rounded">
-          Call: 070137 95769
+
+      <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-300">
+        <a href="#properties" class="hover:text-amber-400 transition">Properties</a>
+        <a href="#locations" class="hover:text-amber-400 transition">Key Locations</a>
+        <a href="#services" class="hover:text-amber-400 transition">Services</a>
+        <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <a href="tel:+917013795769" class="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-200 border border-slate-700 rounded-full hover:border-amber-400 transition">
+          <i class="fa-solid fa-phone mr-2 text-amber-400"></i> +91 70137 95769
         </a>
-        <button id="adminToggleBtn" onclick="toggleAdminAuth()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-sm font-semibold px-4 py-2 rounded">
-          Admin Login
+        <a href="https://wa.me/917013795769?text=Hello%20Niyansh%20Real%20Estates,%20I%20am%20interested%20in%20properties%20in%20Rajahmundry" target="_blank" class="px-4 py-2.5 text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-full shadow-lg shadow-amber-500/20 transition flex items-center">
+          <i class="fa-brands fa-whatsapp text-lg mr-2"></i> <span class="hidden sm:inline">Enquire Now</span>
+        </a>
+        <button id="adminToggleBtn" onclick="toggleAdminAuth()" class="px-3.5 py-2 text-xs font-semibold text-amber-400 bg-slate-900 border border-slate-700 hover:border-amber-400 rounded-full transition flex items-center gap-1.5">
+          <i class="fa-solid fa-lock"></i> <span>Admin</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Admin Login Modal -->
-  <div id="loginModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-lg max-w-sm w-full p-6 shadow-xl">
-      <h2 class="text-lg font-bold mb-2">Admin Access</h2>
-      <p class="text-xs text-slate-500 mb-4">Default demo PIN: <strong>1234</strong></p>
-      <input type="password" id="adminPinInput" placeholder="Enter Admin PIN" class="w-full border border-slate-300 rounded p-2.5 mb-4 focus:outline-none focus:border-amber-500" />
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex items-center gap-2 text-amber-400 mb-2">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h2 class="text-lg font-bold text-white">Admin Portal Access</h2>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">Enter your administrator PIN to manage property listings. (Default PIN: <strong class="text-amber-400">1234</strong>)</p>
+      <input type="password" id="adminPinInput" onkeydown="if(event.key==='Enter') verifyAdmin()" placeholder="Enter Admin PIN" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white mb-4 focus:outline-none focus:border-amber-400" />
       <div class="flex justify-end gap-2">
-        <button onclick="closeModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded">Cancel</button>
-        <button onclick="verifyAdmin()" class="px-4 py-2 text-sm bg-slate-900 text-white font-semibold rounded hover:bg-slate-800">Unlock</button>
+        <button onclick="closeModal()" class="px-4 py-2 text-sm text-slate-400 hover:text-white rounded-lg transition">Cancel</button>
+        <button onclick="verifyAdmin()" class="px-5 py-2 text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg transition">Unlock</button>
       </div>
     </div>
   </div>
 
+  <!-- Hero Section -->
+  <section class="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-slate-950 to-slate-950 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 text-xs font-semibold mb-6">
+        <i class="fa-solid fa-certificate"></i> 100% Clear Title & Verified Land Records
+      </div>
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6 font-serif max-w-4xl mx-auto leading-tight">
+        Your Gateway to Premium Real Estate in <span class="text-amber-400">Rajahmundry</span>
+      </h1>
+      <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Whether you are seeking high-appreciation open plots, premium villas, or commercial & industrial investments, Niyansh Real Estates ensures total legal security and smooth registration.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#properties" class="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl shadow-xl shadow-amber-500/20 transition text-center">
+          Explore Verified Properties
+        </a>
+        <a href="tel:+919640928762" class="w-full sm:w-auto px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl border border-slate-800 transition text-center flex items-center justify-center">
+          <i class="fa-solid fa-phone mr-3 text-amber-400"></i> Speak to Specialist
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Admin Property Upload Panel (Hidden until logged in) -->
-  <section id="adminPanel" class="hidden max-w-4xl mx-auto mt-8 px-4">
-    <div class="bg-white border-2 border-amber-400 rounded-xl shadow-lg p-6">
-      <div class="flex justify-between items-center border-b pb-3 mb-5">
+  <section id="adminPanel" class="hidden max-w-5xl mx-auto mb-16 px-6">
+    <div class="bg-slate-900 border-2 border-amber-500/60 rounded-3xl shadow-2xl p-6 md:p-8">
+      <div class="flex flex-wrap justify-between items-center border-b border-slate-800 pb-4 mb-6 gap-2">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Upload New Property Details</h2>
-          <p class="text-xs text-slate-500">Published listings appear immediately below</p>
+          <h2 class="text-xl font-bold text-white font-serif flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up text-amber-400"></i> Upload New Property Details
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Published properties appear immediately in the Featured Properties section below</p>
         </div>
-        <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded">Admin Mode Active</span>
+        <span class="bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-semibold px-3 py-1 rounded-full">
+          Admin Mode Active
+        </span>
       </div>
 
-      <form id="propertyForm" onsubmit="addProperty(event)" class="space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <form id="propertyForm" onsubmit="addProperty(event)" class="space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label class="block text-sm font-semibold mb-1">Property Title *</label>
-            <input type="text" id="propTitle" required placeholder="e.g., 200 Sq. Yds East-Facing Open Plot" class="w-full border border-slate-300 rounded p-2.5 text-sm" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Property Title *</label>
+            <input type="text" id="propTitle" required placeholder="e.g., 200 Sq. Yds East-Facing Open Plot" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-400" />
           </div>
 
           <div>
-            <label class="block text-sm font-semibold mb-1">Property Category *</label>
-            <select id="propCategory" class="w-full border border-slate-300 rounded p-2.5 text-sm">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Property Category *</label>
+            <select id="propCategory" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-400">
               <option value="Open Plot">Open Plot</option>
               <option value="Gated Community Villa">Gated Community Villa</option>
               <option value="Budget-Friendly Apartment">Budget-Friendly Apartment</option>
-              <option value="Industrial / Commercial">Industrial / Commercial</option>
+              <option value="Commercial / Industrial">Commercial / Industrial</option>
             </select>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div>
-            <label class="block text-sm font-semibold mb-1">Locality *</label>
-            <select id="propLocality" class="w-full border border-slate-300 rounded p-2.5 text-sm">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Locality *</label>
+            <select id="propLocality" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-400">
               <option value="Diwancheruvu">Diwancheruvu</option>
               <option value="Rajahmundry City">Rajahmundry City</option>
               <option value="Morampudi">Morampudi</option>
@@ -82,87 +137,233 @@
           </div>
 
           <div>
-            <label class="block text-sm font-semibold mb-1">Price (in ₹) *</label>
-            <input type="text" id="propPrice" required placeholder="e.g., ₹42 Lakhs" class="w-full border border-slate-300 rounded p-2.5 text-sm" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Price (in ₹) *</label>
+            <input type="text" id="propPrice" required placeholder="e.g., ₹42 Lakhs" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-400" />
           </div>
 
           <div>
-            <label class="block text-sm font-semibold mb-1">Area Size & Facing *</label>
-            <input type="text" id="propSize" required placeholder="e.g., 200 Sq. Yds • East" class="w-full border border-slate-300 rounded p-2.5 text-sm" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Area Size & Facing *</label>
+            <input type="text" id="propSize" required placeholder="e.g., 200 Sq. Yds • East" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-400" />
           </div>
         </div>
 
         <div class="flex flex-wrap gap-6 pt-1">
-          <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
-            <input type="checkbox" id="propClearTitle" checked class="w-4 h-4 accent-emerald-600" />
+          <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+            <input type="checkbox" id="propClearTitle" checked class="w-4 h-4 accent-amber-500 rounded" />
             100% Clear Title Verified
           </label>
-          <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
-            <input type="checkbox" id="propApproved" checked class="w-4 h-4 accent-emerald-600" />
-            RUDA / LP Approved
+          <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+            <input type="checkbox" id="propApproved" checked class="w-4 h-4 accent-amber-500 rounded" />
+            RUDA / APCRDA / LP Approved
           </label>
         </div>
 
         <div>
-          <label class="block text-sm font-semibold mb-1">Highlights & Landmark Details</label>
-          <textarea id="propDesc" rows="2" placeholder="e.g., 40ft blacktop road, 5 mins from NH-16, ready for registration..." class="w-full border border-slate-300 rounded p-2.5 text-sm"></textarea>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Highlights & Landmark Details</label>
+          <textarea id="propDesc" rows="2" placeholder="e.g., 40ft blacktop road, 5 mins from NH-16, ready for registration..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
         </div>
 
         <div>
-          <label class="block text-sm font-semibold mb-1">Property Photo</label>
-          <input type="file" id="propImage" accept="image/*" class="w-full border border-slate-300 rounded p-2 text-sm bg-slate-50" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Property Photo</label>
+          <input type="file" id="propImage" accept="image/*" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-sm text-slate-400 file:mr-4 file:py-1.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400" />
         </div>
 
-        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-3 rounded-lg transition">
-          + Publish Property Listing
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-plus"></i> Publish Property Listing
         </button>
       </form>
     </div>
   </section>
 
-  <!-- Public Listings Section -->
-  <main class="max-w-6xl mx-auto px-4 py-10">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-      <div>
-        <h2 class="text-2xl font-bold text-slate-900">Featured Properties in Rajahmundry & Surroundings</h2>
-        <p class="text-sm text-slate-600 mt-1">100% legal transparency, hassle-free document verification, and smooth registration.</p>
+  <!-- Featured Properties Section -->
+  <section id="properties" class="py-20 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-amber-400">Verified Inventory</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-white font-serif mt-1">Featured Properties</h2>
+          <p class="text-slate-400 text-sm mt-2">Handpicked plots, luxury villas, and commercial spaces with 100% legal verification.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label for="filterLocality" class="text-xs font-semibold text-slate-400">Filter by Hub:</label>
+          <select id="filterLocality" onchange="renderProperties()" class="bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-sm font-medium focus:outline-none focus:border-amber-400">
+            <option value="All">All Locations</option>
+            <option value="Diwancheruvu">Diwancheruvu</option>
+            <option value="Rajahmundry City">Rajahmundry City</option>
+            <option value="Morampudi">Morampudi</option>
+            <option value="Bommuru">Bommuru</option>
+            <option value="Rajanagaram">Rajanagaram</option>
+            <option value="Kovvur">Kovvur</option>
+          </select>
+        </div>
       </div>
-      <div>
-        <select id="filterLocality" onchange="renderProperties()" class="border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm font-medium">
-          <option value="All">All Locations</option>
-          <option value="Diwancheruvu">Diwancheruvu</option>
-          <option value="Rajahmundry City">Rajahmundry City</option>
-          <option value="Morampudi">Morampudi</option>
-          <option value="Bommuru">Bommuru</option>
-          <option value="Rajanagaram">Rajanagaram</option>
-          <option value="Kovvur">Kovvur</option>
-        </select>
+
+      <!-- Property Cards Grid -->
+      <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- Key Operating Hubs -->
+  <section id="locations" class="py-20 bg-slate-900/50 border-y border-slate-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl font-bold text-white mb-4 font-serif">Strategic Growth Hubs</h2>
+        <p class="text-slate-400">We specialize in prime corridors experiencing the fastest infrastructure and capital growth in East Godavari.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-center hover:border-amber-500/50 transition cursor-pointer" onclick="filterByHub('Diwancheruvu')">
+          <i class="fa-solid fa-location-dot text-amber-400 text-2xl mb-3"></i>
+          <h3 class="font-bold text-white text-base">Diwancheruvu</h3>
+          <p class="text-xs text-slate-400 mt-1">Prime Residential</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-center hover:border-amber-500/50 transition cursor-pointer" onclick="filterByHub('Rajanagaram')">
+          <i class="fa-solid fa-industry text-amber-400 text-2xl mb-3"></i>
+          <h3 class="font-bold text-white text-base">Rajanagaram</h3>
+          <p class="text-xs text-slate-400 mt-1">Growth Corridor</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-center hover:border-amber-500/50 transition cursor-pointer" onclick="filterByHub('Rajahmundry City')">
+          <i class="fa-solid fa-city text-amber-400 text-2xl mb-3"></i>
+          <h3 class="font-bold text-white text-base">Rajahmundry City</h3>
+          <p class="text-xs text-slate-400 mt-1">Urban Properties</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-center hover:border-amber-500/50 transition cursor-pointer" onclick="filterByHub('Morampudi')">
+          <i class="fa-solid fa-building text-amber-400 text-2xl mb-3"></i>
+          <h3 class="font-bold text-white text-base">Morampudi</h3>
+          <p class="text-xs text-slate-400 mt-1">Commercial Hub</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-center hover:border-amber-500/50 transition cursor-pointer" onclick="filterByHub('Bommuru')">
+          <i class="fa-solid fa-map text-amber-400 text-2xl mb-3"></i>
+          <h3 class="font-bold text-white text-base">Bommuru</h3>
+          <p class="text-xs text-slate-400 mt-1">Villa Projects</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-center hover:border-amber-500/50 transition cursor-pointer" onclick="filterByHub('Kovvur')">
+          <i class="fa-solid fa-bridge text-amber-400 text-2xl mb-3"></i>
+          <h3 class="font-bold text-white text-base">Kovvur</h3>
+          <p class="text-xs text-slate-400 mt-1">Strategic Plots</p>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Property Cards Grid -->
-    <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </main>
+  <!-- Core Services / Value Pillars -->
+  <section id="services" class="py-24 max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition">
+        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-6">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">100% Legal Transparency</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">
+          Strict verification of link documents, EC, RERA/APCRDA approval status, and encumbrance checks before any property is brought to you.
+        </p>
+      </div>
+
+      <div class="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition">
+        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-6">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Fast & Fair Deal Closure</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">
+          For sellers: instant access to a verified network of active buyers in Rajahmundry. Get the highest realistic market value with zero hassle.
+        </p>
+      </div>
+
+      <div class="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition">
+        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-6">
+          <i class="fa-solid fa-file-signature"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">End-to-End Registration</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">
+          Complete assistance with document drafting, sub-registrar appointments, deed preparation, and safe registration handoff.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Office Section -->
+  <section id="contact" class="py-20 bg-slate-900/80 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="text-3xl font-bold text-white font-serif mb-4">Visit Our Office or Call Today</h2>
+        <p class="text-slate-400 mb-8 leading-relaxed">
+          Drop by our office in Diwancheruvu or call directly to book an on-site property inspection.
+        </p>
+
+        <div class="space-y-6 text-sm">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-map-pin"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white">Office Location</h4>
+              <p class="text-slate-400 mt-0.5">3-121/5, Madhuranagar, Diwancheruvu, Rajanagaram, Rajahmundry, East Godavari – 533296</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white">Phone Numbers</h4>
+              <p class="text-slate-400 mt-0.5">+91 70137 95769 / +91 96409 28762</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white">Business Hours</h4>
+              <p class="text-slate-400 mt-0.5">All 7 Days: 10:00 AM – 8:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Lead Form -->
+      <div class="bg-slate-950 p-8 rounded-3xl border border-slate-800">
+        <h3 class="text-xl font-bold text-white mb-2">Request Property Details</h3>
+        <p class="text-xs text-slate-400 mb-6">Leave your details and our team will get in touch immediately.</p>
+        
+        <form onsubmit="event.preventDefault(); window.open('https://wa.me/917013795769?text=' + encodeURIComponent('Hi Niyansh Real Estates, my name is ' + document.getElementById('name').value + ' and I am looking for ' + document.getElementById('interest').value + ' in Rajahmundry. Please call me at ' + document.getElementById('phone').value), '_blank');" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Your Full Name</label>
+            <input id="name" type="text" required placeholder="e.g. Ramesh Varma" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Phone Number</label>
+            <input id="phone" type="tel" required placeholder="e.g. 9876543210" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Interested In</label>
+            <select id="interest" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400">
+              <option value="Residential Open Plots">Residential Open Plots</option>
+              <option value="Commercial / Industrial Land">Commercial / Industrial Land</option>
+              <option value="Gated Community Villas">Gated Community Villas</option>
+              <option value="Selling My Property">I Want to Sell My Property</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl shadow-lg transition">
+            Send Inquiry via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-300 py-8 mt-12">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4 text-sm">
-      <div>
-        <p class="font-bold text-white text-base">NIYANSH REAL ESTATES</p>
-        <p class="mt-1">3-121/5 Madhuranagar, Diwancheruvu, Rajahmundry, East Godavari, AP - 533296</p>
-      </div>
-      <div class="md:text-right">
-        <p>Office Hours: Daily 10:00 AM – 8:00 PM</p>
-        <p class="text-amber-400 font-semibold mt-1">Phone / WhatsApp: 070137 95769</p>
-      </div>
-    </div>
+  <footer class="py-8 bg-slate-950 border-t border-slate-900 text-center text-xs text-slate-500">
+    <p>© 2026 Niyansh Real Estates. All rights reserved. Diwancheruvu, Rajahmundry.</p>
   </footer>
 
+  <!-- Admin & Property Management Script -->
   <script>
     let isAdmin = false;
     const ADMIN_PIN = "1234"; // Change this PIN as needed
 
-    // Default sample listings stored in browser localStorage
     const defaultProperties = [
       {
         id: 1,
@@ -187,16 +388,29 @@
         approved: true,
         desc: "Premium duplex villa with clubhouse access, 24/7 security, and easy connectivity to Morampudi Junction.",
         image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        title: "500 Sq. Yds Commercial Highway Plot",
+        category: "Commercial / Industrial",
+        locality: "Rajanagaram",
+        price: "₹95 Lakhs",
+        size: "500 Sq. Yds • North-East Corner",
+        clearTitle: true,
+        approved: true,
+        desc: "Prime NH-16 service road facing commercial bit ideal for warehouses, showrooms, or high-return investment.",
+        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
       }
     ];
 
     let properties = JSON.parse(localStorage.getItem("niyansh_properties")) || defaultProperties;
 
     function toggleAdminAuth() {
+      const btn = document.getElementById("adminToggleBtn");
       if (isAdmin) {
         isAdmin = false;
         document.getElementById("adminPanel").classList.add("hidden");
-        document.getElementById("adminToggleBtn").textContent = "Admin Login";
+        btn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Admin</span>';
         renderProperties();
       } else {
         document.getElementById("loginModal").classList.remove("hidden");
@@ -214,11 +428,13 @@
       if (pin === ADMIN_PIN) {
         isAdmin = true;
         closeModal();
-        document.getElementById("adminPanel").classList.remove("hidden");
-        document.getElementById("adminToggleBtn").textContent = "Logout Admin";
+        const panel = document.getElementById("adminPanel");
+        panel.classList.remove("hidden");
+        document.getElementById("adminToggleBtn").innerHTML = '<i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>';
+        panel.scrollIntoView({ behavior: "smooth" });
         renderProperties();
       } else {
-        alert("Incorrect PIN. Try 1234.");
+        alert("Incorrect PIN. Default demo PIN is 1234.");
       }
     }
 
@@ -245,7 +461,7 @@
         localStorage.setItem("niyansh_properties", JSON.stringify(properties));
         document.getElementById("propertyForm").reset();
         renderProperties();
-        alert("Property added successfully!");
+        document.getElementById("properties").scrollIntoView({ behavior: "smooth" });
       };
 
       if (file) {
@@ -258,11 +474,17 @@
     }
 
     function deleteProperty(id) {
-      if (confirm("Remove this property listing?")) {
+      if (confirm("Are you sure you want to remove this property listing?")) {
         properties = properties.filter((p) => p.id !== id);
         localStorage.setItem("niyansh_properties", JSON.stringify(properties));
         renderProperties();
       }
+    }
+
+    function filterByHub(hubName) {
+      document.getElementById("filterLocality").value = hubName;
+      renderProperties();
+      document.getElementById("properties").scrollIntoView({ behavior: "smooth" });
     }
 
     function renderProperties() {
@@ -270,41 +492,52 @@
       const filter = document.getElementById("filterLocality").value;
       const filtered = filter === "All" ? properties : properties.filter((p) => p.locality === filter);
 
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-slate-900/50 border border-slate-800 rounded-2xl">
+            <p class="text-slate-400">No properties currently listed in <strong class="text-amber-400">${filter}</strong>. Contact us for off-market inventory.</p>
+          </div>
+        `;
+        return;
+      }
+
       grid.innerHTML = filtered.map((prop) => {
-        const whatsappMsg = encodeURIComponent(`Hi Niyansh Real Estates, I am interested in: ${prop.title} in ${prop.locality} (${prop.price}).`);
+        const whatsappMsg = encodeURIComponent(`Hello Niyansh Real Estates, I am interested in: ${prop.title} in ${prop.locality} (${prop.price}).`);
         return `
-          <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between">
+          <div class="bg-slate-900 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition overflow-hidden flex flex-col justify-between shadow-xl">
             <div>
-              <div class="relative h-48 bg-slate-200">
+              <div class="relative h-52 bg-slate-800">
                 <img src="${prop.image}" alt="${prop.title}" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 bg-slate-900/90 text-amber-400 text-xs font-bold px-2.5 py-1 rounded">
+                <span class="absolute top-3 left-3 bg-slate-950/90 backdrop-blur-sm text-amber-400 border border-amber-500/30 text-xs font-bold px-3 py-1 rounded-full">
                   ${prop.category}
                 </span>
-                ${isAdmin ? `<button onclick="deleteProperty(${prop.id})" class="absolute top-3 right-3 bg-red-600 text-white text-xs px-2.5 py-1 rounded font-semibold hover:bg-red-700">Delete</button>` : ""}
+                ${isAdmin ? `<button onclick="deleteProperty(${prop.id})" class="absolute top-3 right-3 bg-red-600 hover:bg-red-500 text-white text-xs px-3 py-1 rounded-full font-bold shadow-lg transition"><i class="fa-solid fa-trash mr-1"></i> Delete</button>` : ""}
               </div>
-              <div class="p-5">
-                <div class="flex justify-between items-start gap-2">
-                  <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">${prop.locality}</span>
-                  <span class="text-lg font-extrabold text-slate-900">${prop.price}</span>
+              <div class="p-6">
+                <div class="flex justify-between items-center gap-2">
+                  <span class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
+                    <i class="fa-solid fa-location-dot"></i> ${prop.locality}
+                  </span>
+                  <span class="text-lg font-extrabold text-white">${prop.price}</span>
                 </div>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">${prop.title}</h3>
-                <p class="text-xs font-medium text-slate-500 mt-1">${prop.size}</p>
+                <h3 class="text-lg font-bold text-white mt-2 font-serif">${prop.title}</h3>
+                <p class="text-xs font-medium text-slate-400 mt-1">${prop.size}</p>
                 
-                <div class="flex flex-wrap gap-1.5 mt-3">
-                  ${prop.clearTitle ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.5 rounded">100% Clear Title</span>` : ""}
-                  ${prop.approved ? `<span class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold px-2 py-0.5 rounded">RUDA / LP Approved</span>` : ""}
+                <div class="flex flex-wrap gap-2 mt-4">
+                  ${prop.clearTitle ? `<span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11px] font-semibold px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>100% Clear Title</span>` : ""}
+                  ${prop.approved ? `<span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[11px] font-semibold px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-certificate mr-1"></i>RUDA / LP Approved</span>` : ""}
                 </div>
 
-                <p class="text-sm text-slate-600 mt-3 line-clamp-2">${prop.desc}</p>
+                <p class="text-sm text-slate-400 mt-4 leading-relaxed line-clamp-2">${prop.desc}</p>
               </div>
             </div>
 
-            <div class="px-5 pb-5 pt-2 flex gap-2">
-              <a href="tel:07013795769" class="flex-1 text-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded">
-                Call Now
+            <div class="px-6 pb-6 pt-2 flex gap-3">
+              <a href="tel:+917013795769" class="flex-1 text-center bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-phone text-amber-400"></i> Call Now
               </a>
-              <a href="https://wa.me/917013795769?text=${whatsappMsg}" target="_blank" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded">
-                WhatsApp Enquiry
+              <a href="https://wa.me/917013795769?text=${whatsappMsg}" target="_blank" class="flex-1 text-center bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold py-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                <i class="fa-brands fa-whatsapp text-sm"></i> Enquire
               </a>
             </div>
           </div>
@@ -314,5 +547,6 @@
 
     renderProperties();
   </script>
+
 </body>
 </html>
