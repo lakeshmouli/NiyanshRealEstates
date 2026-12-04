@@ -1,83 +1,77 @@
-import React, { useState } from 'react';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niyansh Real Estates | Rajahmundry & Surroundings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
 
-export default function AdminPropertyUpload() {
-  const [formData, setFormData] = useState({
-    title: '',
-    category: 'Open Plot',
-    locality: 'Diwancheruvu',
-    price: '',
-    areaSize: '',
-    facing: 'East',
-    clearTitle: true,
-    rudaApproved: false,
-    description: '',
-  });
-  const [images, setImages] = useState([]);
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-wide text-amber-400">NIYANSH REAL ESTATES</h1>
+        <p class="text-xs text-slate-300">Rajahmundry • Diwancheruvu • Morampudi • Bommuru • Rajanagaram • Kovvur</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="tel:07013795769" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3 py-2 rounded">
+          Call: 070137 95769
+        </a>
+        <button id="adminToggleBtn" onclick="toggleAdminAuth()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-sm font-semibold px-4 py-2 rounded">
+          Admin Login
+        </button>
+      </div>
+    </div>
+  </header>
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData({
-      ...formData,
-      [name]: type === 'checkbox' ? checked : value,
-    });
-  };
+  <!-- Admin Login Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-lg max-w-sm w-full p-6 shadow-xl">
+      <h2 class="text-lg font-bold mb-2">Admin Access</h2>
+      <p class="text-xs text-slate-500 mb-4">Default demo PIN: <strong>1234</strong></p>
+      <input type="password" id="adminPinInput" placeholder="Enter Admin PIN" class="w-full border border-slate-300 rounded p-2.5 mb-4 focus:outline-none focus:border-amber-500" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded">Cancel</button>
+        <button onclick="verifyAdmin()" class="px-4 py-2 text-sm bg-slate-900 text-white font-semibold rounded hover:bg-slate-800">Unlock</button>
+      </div>
+    </div>
+  </div>
 
-  const handleImageUpload = (e) => {
-    setImages([...e.target.files]);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const payload = new FormData();
-    Object.keys(formData).forEach((key) => payload.append(key, formData[key]));
-    images.forEach((img) => payload.append('propertyImages', img));
-
-    // Replace '/api/properties/upload' with your actual backend endpoint
-    try {
-      const response = await fetch('/api/properties/upload', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('adminToken')}`, // Admin auth check
-        },
-        body: payload,
-      });
-      if (response.ok) alert('Property published successfully!');
-    } catch (error) {
-      console.error('Upload failed:', error);
-    }
-  };
-
-  return (
-    <div className="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg">
-      <h2 className="text-2xl font-bold mb-6">Niyansh Real Estates — Add New Property</h2>
-      
-      <form onSubmit={handleSubmit} className="space-y-4">
+  <!-- Admin Property Upload Panel (Hidden until logged in) -->
+  <section id="adminPanel" class="hidden max-w-4xl mx-auto mt-8 px-4">
+    <div class="bg-white border-2 border-amber-400 rounded-xl shadow-lg p-6">
+      <div class="flex justify-between items-center border-b pb-3 mb-5">
         <div>
-          <label className="block font-medium">Property Title</label>
-          <input
-            type="text"
-            name="title"
-            required
-            placeholder="e.g., East-Facing Open Plot near Diwancheruvu Junction"
-            onChange={handleChange}
-            className="w-full border p-2 rounded"
-          />
+          <h2 class="text-xl font-bold text-slate-900">Upload New Property Details</h2>
+          <p class="text-xs text-slate-500">Published listings appear immediately below</p>
         </div>
+        <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded">Admin Mode Active</span>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <form id="propertyForm" onsubmit="addProperty(event)" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block font-medium">Property Type</label>
-            <select name="category" onChange={handleChange} className="w-full border p-2 rounded">
-              <option value="Open Plot">Open Plot</option>
-              <option value="Gated Community Villa">Gated Community Villa</option>
-              <option value="Apartment">Budget-Friendly Apartment</option>
-              <option value="Industrial">Industrial Property</option>
-            </select>
+            <label class="block text-sm font-semibold mb-1">Property Title *</label>
+            <input type="text" id="propTitle" required placeholder="e.g., 200 Sq. Yds East-Facing Open Plot" class="w-full border border-slate-300 rounded p-2.5 text-sm" />
           </div>
 
           <div>
-            <label className="block font-medium">Locality</label>
-            <select name="locality" onChange={handleChange} className="w-full border p-2 rounded">
+            <label class="block text-sm font-semibold mb-1">Property Category *</label>
+            <select id="propCategory" class="w-full border border-slate-300 rounded p-2.5 text-sm">
+              <option value="Open Plot">Open Plot</option>
+              <option value="Gated Community Villa">Gated Community Villa</option>
+              <option value="Budget-Friendly Apartment">Budget-Friendly Apartment</option>
+              <option value="Industrial / Commercial">Industrial / Commercial</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Locality *</label>
+            <select id="propLocality" class="w-full border border-slate-300 rounded p-2.5 text-sm">
               <option value="Diwancheruvu">Diwancheruvu</option>
               <option value="Rajahmundry City">Rajahmundry City</option>
               <option value="Morampudi">Morampudi</option>
@@ -86,81 +80,239 @@ export default function AdminPropertyUpload() {
               <option value="Kovvur">Kovvur</option>
             </select>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block font-medium">Price (₹)</label>
-            <input
-              type="text"
-              name="price"
-              required
-              placeholder="e.g., 45 Lakhs"
-              onChange={handleChange}
-              className="w-full border p-2 rounded"
-            />
+            <label class="block text-sm font-semibold mb-1">Price (in ₹) *</label>
+            <input type="text" id="propPrice" required placeholder="e.g., ₹42 Lakhs" class="w-full border border-slate-300 rounded p-2.5 text-sm" />
           </div>
 
           <div>
-            <label className="block font-medium">Area (Sq. Yds / Sq. Ft)</label>
-            <input
-              type="text"
-              name="areaSize"
-              required
-              placeholder="e.g., 200 Sq. Yds"
-              onChange={handleChange}
-              className="w-full border p-2 rounded"
-            />
-          </div>
-
-          <div>
-            <label className="block font-medium">Facing</label>
-            <select name="facing" onChange={handleChange} className="w-full border p-2 rounded">
-              <option value="East">East</option>
-              <option value="West">West</option>
-              <option value="North">North</option>
-              <option value="South">South</option>
-            </select>
+            <label class="block text-sm font-semibold mb-1">Area Size & Facing *</label>
+            <input type="text" id="propSize" required placeholder="e.g., 200 Sq. Yds • East" class="w-full border border-slate-300 rounded p-2.5 text-sm" />
           </div>
         </div>
 
-        <div className="flex gap-6 py-2">
-          <label className="flex items-center gap-2">
-            <input type="checkbox" name="clearTitle" checked={formData.clearTitle} onChange={handleChange} />
+        <div class="flex flex-wrap gap-6 pt-1">
+          <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
+            <input type="checkbox" id="propClearTitle" checked class="w-4 h-4 accent-emerald-600" />
             100% Clear Title Verified
           </label>
-          <label className="flex items-center gap-2">
-            <input type="checkbox" name="rudaApproved" checked={formData.rudaApproved} onChange={handleChange} />
+          <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
+            <input type="checkbox" id="propApproved" checked class="w-4 h-4 accent-emerald-600" />
             RUDA / LP Approved
           </label>
         </div>
 
         <div>
-          <label className="block font-medium">Description & Highlights</label>
-          <textarea
-            name="description"
-            rows="3"
-            placeholder="Mention road width, proximity to NH-16, gated amenities, etc."
-            onChange={handleChange}
-            className="w-full border p-2 rounded"
-          />
+          <label class="block text-sm font-semibold mb-1">Highlights & Landmark Details</label>
+          <textarea id="propDesc" rows="2" placeholder="e.g., 40ft blacktop road, 5 mins from NH-16, ready for registration..." class="w-full border border-slate-300 rounded p-2.5 text-sm"></textarea>
         </div>
 
         <div>
-          <label className="block font-medium">Upload Photos & Layout Plan</label>
-          <input
-            type="file"
-            multiple
-            accept="image/*,.pdf"
-            onChange={handleImageUpload}
-            className="w-full border p-2 rounded"
-          />
+          <label class="block text-sm font-semibold mb-1">Property Photo</label>
+          <input type="file" id="propImage" accept="image/*" class="w-full border border-slate-300 rounded p-2 text-sm bg-slate-50" />
         </div>
 
-        <button type="submit" className="w-full bg-blue-600 text-white font-semibold py-2.5 rounded hover:bg-blue-700">
-          Publish Property Listing
+        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-3 rounded-lg transition">
+          + Publish Property Listing
         </button>
       </form>
     </div>
-  );
-}
+  </section>
+
+  <!-- Public Listings Section -->
+  <main class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Featured Properties in Rajahmundry & Surroundings</h2>
+        <p class="text-sm text-slate-600 mt-1">100% legal transparency, hassle-free document verification, and smooth registration.</p>
+      </div>
+      <div>
+        <select id="filterLocality" onchange="renderProperties()" class="border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm font-medium">
+          <option value="All">All Locations</option>
+          <option value="Diwancheruvu">Diwancheruvu</option>
+          <option value="Rajahmundry City">Rajahmundry City</option>
+          <option value="Morampudi">Morampudi</option>
+          <option value="Bommuru">Bommuru</option>
+          <option value="Rajanagaram">Rajanagaram</option>
+          <option value="Kovvur">Kovvur</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Property Cards Grid -->
+    <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4 text-sm">
+      <div>
+        <p class="font-bold text-white text-base">NIYANSH REAL ESTATES</p>
+        <p class="mt-1">3-121/5 Madhuranagar, Diwancheruvu, Rajahmundry, East Godavari, AP - 533296</p>
+      </div>
+      <div class="md:text-right">
+        <p>Office Hours: Daily 10:00 AM – 8:00 PM</p>
+        <p class="text-amber-400 font-semibold mt-1">Phone / WhatsApp: 070137 95769</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let isAdmin = false;
+    const ADMIN_PIN = "1234"; // Change this PIN as needed
+
+    // Default sample listings stored in browser localStorage
+    const defaultProperties = [
+      {
+        id: 1,
+        title: "220 Sq. Yds Clear-Title Open Plot",
+        category: "Open Plot",
+        locality: "Diwancheruvu",
+        price: "₹44 Lakhs",
+        size: "220 Sq. Yds • East Facing",
+        clearTitle: true,
+        approved: true,
+        desc: "Located in a rapidly developing gated layout near Madhuranagar, 40ft BT road, immediate registration.",
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        title: "3 BHK Luxury Gated Community Villa",
+        category: "Gated Community Villa",
+        locality: "Morampudi",
+        price: "₹1.15 Crores",
+        size: "2,100 Sq. Ft • North Facing",
+        clearTitle: true,
+        approved: true,
+        desc: "Premium duplex villa with clubhouse access, 24/7 security, and easy connectivity to Morampudi Junction.",
+        image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    let properties = JSON.parse(localStorage.getItem("niyansh_properties")) || defaultProperties;
+
+    function toggleAdminAuth() {
+      if (isAdmin) {
+        isAdmin = false;
+        document.getElementById("adminPanel").classList.add("hidden");
+        document.getElementById("adminToggleBtn").textContent = "Admin Login";
+        renderProperties();
+      } else {
+        document.getElementById("loginModal").classList.remove("hidden");
+        document.getElementById("adminPinInput").focus();
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("loginModal").classList.add("hidden");
+      document.getElementById("adminPinInput").value = "";
+    }
+
+    function verifyAdmin() {
+      const pin = document.getElementById("adminPinInput").value;
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        closeModal();
+        document.getElementById("adminPanel").classList.remove("hidden");
+        document.getElementById("adminToggleBtn").textContent = "Logout Admin";
+        renderProperties();
+      } else {
+        alert("Incorrect PIN. Try 1234.");
+      }
+    }
+
+    function addProperty(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById("propImage");
+      const file = fileInput.files[0];
+
+      const saveListing = (imageUrl) => {
+        const newProp = {
+          id: Date.now(),
+          title: document.getElementById("propTitle").value,
+          category: document.getElementById("propCategory").value,
+          locality: document.getElementById("propLocality").value,
+          price: document.getElementById("propPrice").value,
+          size: document.getElementById("propSize").value,
+          clearTitle: document.getElementById("propClearTitle").checked,
+          approved: document.getElementById("propApproved").checked,
+          desc: document.getElementById("propDesc").value,
+          image: imageUrl || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80"
+        };
+
+        properties.unshift(newProp);
+        localStorage.setItem("niyansh_properties", JSON.stringify(properties));
+        document.getElementById("propertyForm").reset();
+        renderProperties();
+        alert("Property added successfully!");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => saveListing(event.target.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveListing(null);
+      }
+    }
+
+    function deleteProperty(id) {
+      if (confirm("Remove this property listing?")) {
+        properties = properties.filter((p) => p.id !== id);
+        localStorage.setItem("niyansh_properties", JSON.stringify(properties));
+        renderProperties();
+      }
+    }
+
+    function renderProperties() {
+      const grid = document.getElementById("propertyGrid");
+      const filter = document.getElementById("filterLocality").value;
+      const filtered = filter === "All" ? properties : properties.filter((p) => p.locality === filter);
+
+      grid.innerHTML = filtered.map((prop) => {
+        const whatsappMsg = encodeURIComponent(`Hi Niyansh Real Estates, I am interested in: ${prop.title} in ${prop.locality} (${prop.price}).`);
+        return `
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative h-48 bg-slate-200">
+                <img src="${prop.image}" alt="${prop.title}" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 bg-slate-900/90 text-amber-400 text-xs font-bold px-2.5 py-1 rounded">
+                  ${prop.category}
+                </span>
+                ${isAdmin ? `<button onclick="deleteProperty(${prop.id})" class="absolute top-3 right-3 bg-red-600 text-white text-xs px-2.5 py-1 rounded font-semibold hover:bg-red-700">Delete</button>` : ""}
+              </div>
+              <div class="p-5">
+                <div class="flex justify-between items-start gap-2">
+                  <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">${prop.locality}</span>
+                  <span class="text-lg font-extrabold text-slate-900">${prop.price}</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mt-1">${prop.title}</h3>
+                <p class="text-xs font-medium text-slate-500 mt-1">${prop.size}</p>
+                
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  ${prop.clearTitle ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.5 rounded">100% Clear Title</span>` : ""}
+                  ${prop.approved ? `<span class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold px-2 py-0.5 rounded">RUDA / LP Approved</span>` : ""}
+                </div>
+
+                <p class="text-sm text-slate-600 mt-3 line-clamp-2">${prop.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2 flex gap-2">
+              <a href="tel:07013795769" class="flex-1 text-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded">
+                Call Now
+              </a>
+              <a href="https://wa.me/917013795769?text=${whatsappMsg}" target="_blank" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded">
+                WhatsApp Enquiry
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderProperties();
+  </script>
+</body>
+</html>
